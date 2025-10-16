@@ -1,0 +1,43 @@
+# Core Framework
+flask==3.0.0
+flask-cors==4.0.0
+python-dotenv==1.0.0
+
+# Database
+pymongo==4.6.1
+dnspython==2.4.2
+
+# Data Collection
+yfinance==0.2.33
+pandas==2.1.4
+numpy==1.26.2
+
+# Traditional ML Models
+scikit-learn==1.3.2
+statsmodels==0.14.1
+
+# Neural Networks
+torch>=2.2.0
+torchvision>=0.17.0
+
+# Evaluation & Metrics
+scipy==1.11.4
+
+# Data Processing
+ta==0.11.0  # Technical analysis library
+pytz==2023.3.post1
+
+# Visualization (backend support)
+matplotlib==3.8.2
+
+# API & Scheduling
+apscheduler==3.10.4
+
+# Testing
+pytest==7.4.3
+pytest-cov==4.1.0
+pytest-mock==3.12.0
+
+# Utilities
+requests==2.31.0
+tqdm==4.66.1

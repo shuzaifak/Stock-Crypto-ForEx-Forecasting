@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  # Note: MongoDB Atlas is being used, so local mongodb service is commented out
+  # Uncomment below if you want to use local MongoDB instead
+
+  # mongodb:
+  #   image: mongo:7.0
+  #   container_name: financial_forecasting_db
+  #   restart: always
+  #   ports:
+  #     - "27017:27017"
+  #   environment:
+  #     MONGO_INITDB_DATABASE: financial_forecasting
+  #   volumes:
+  #     - mongodb_data:/data/db
+
+  backend:
+    build: ./backend
+    container_name: financial_forecasting_api
+    restart: always
+    ports:
+      - "5000:5000"
+    environment:
+      - MONGODB_URI=mongodb+srv://huzaifa:pgcboy1122@pms.6dnut.mongodb.net/
+      - MONGODB_DB=financial_forecasting
+      - FLASK_ENV=production
+    volumes:
+      - ./backend:/app
+      - model_data:/app/models/saved
+
+  frontend:
+    build: ./frontend
+    container_name: financial_forecasting_ui
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_API_URL=http://localhost:5000
+    depends_on:
+      - backend
+
+volumes:
+  # mongodb_data:  # Not needed with MongoDB Atlas
+  model_data:
